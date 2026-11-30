@@ -9,6 +9,8 @@
     <string name="section_image">Image</string>
     <string name="enabled">Custom sleep screen</string>
     <string name="enabled_summary">Show the last page with your image when the device sleeps</string>
+    <string name="direct_mode">Direct mode (no screenshots)</string>
+    <string name="direct_mode_summary">Show the image over the live screen instead of over a screenshot</string>
     <string name="invert_dark">Invert in dark mode</string>
     <string name="invert_dark_summary">Invert the image colors when color inversion (Bigme\'s dark mode) is on</string>
     <string name="status_service_on">Service running</string>

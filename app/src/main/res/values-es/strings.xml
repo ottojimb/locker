@@ -8,6 +8,8 @@
     <string name="section_image">Imagen</string>
     <string name="enabled">Pantalla de reposo personalizada</string>
     <string name="enabled_summary">Muestra la última página con tu imagen cuando el dispositivo se duerme</string>
+    <string name="direct_mode">Modo directo (sin pantallazos)</string>
+    <string name="direct_mode_summary">Muestra la imagen sobre la pantalla real en lugar de sobre un pantallazo</string>
     <string name="invert_dark">Invertir en modo oscuro</string>
     <string name="invert_dark_summary">Invierte los colores de la imagen con la inversión de colores (modo oscuro de Bigme)</string>
     <string name="status_service_on">Servicio activo</string>

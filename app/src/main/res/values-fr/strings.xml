@@ -8,6 +8,8 @@
     <string name="section_image">Image</string>
     <string name="enabled">Écran de veille personnalisé</string>
     <string name="enabled_summary">Affiche la dernière page avec votre image quand l\'appareil se met en veille</string>
+    <string name="direct_mode">Mode direct (sans captures)</string>
+    <string name="direct_mode_summary">Affiche l\'image sur l\'écran réel plutôt que sur une capture d\'écran</string>
     <string name="invert_dark">Inverser en mode sombre</string>
     <string name="invert_dark_summary">Inverse les couleurs de l\'image avec l\'inversion des couleurs (mode sombre de Bigme)</string>
     <string name="status_service_on">Service actif</string>

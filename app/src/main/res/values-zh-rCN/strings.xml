@@ -8,6 +8,8 @@
     <string name="section_image">图片</string>
     <string name="enabled">自定义休眠屏幕</string>
     <string name="enabled_summary">设备休眠时显示最后一页并叠加你的图片</string>
+    <string name="direct_mode">直接模式（不截屏）</string>
+    <string name="direct_mode_summary">将图片直接叠加在实际屏幕上，而不是叠加在截图上</string>
     <string name="invert_dark">深色模式下反转</string>
     <string name="invert_dark_summary">在颜色反转(Bigme 深色模式)时反转图片颜色</string>
     <string name="status_service_on">服务运行中</string>

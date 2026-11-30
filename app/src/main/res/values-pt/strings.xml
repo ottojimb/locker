@@ -8,6 +8,8 @@
     <string name="section_image">Imagem</string>
     <string name="enabled">Tela de repouso personalizada</string>
     <string name="enabled_summary">Mostra a última página com sua imagem quando o dispositivo entra em repouso</string>
+    <string name="direct_mode">Modo direto (sem capturas de tela)</string>
+    <string name="direct_mode_summary">Mostra a imagem sobre a tela real em vez de sobre uma captura de tela</string>
     <string name="invert_dark">Inverter no modo escuro</string>
     <string name="invert_dark_summary">Inverte as cores da imagem com a inversão de cores (modo escuro da Bigme)</string>
     <string name="status_service_on">Serviço ativo</string>

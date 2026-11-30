@@ -6,7 +6,7 @@ import android.content.res.Configuration
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.InsetDrawable
+import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.StateListDrawable
 import android.net.Uri
 import android.os.Bundle
@@ -147,6 +147,13 @@ class MainActivity : Activity() {
         addView(
             switchRow(R.string.enabled, R.string.enabled_summary, OverlayStore.isEnabled(this@MainActivity)) {
                 OverlayStore.setEnabled(this@MainActivity, it)
+            },
+        )
+        addView(divider())
+        addView(
+            switchRow(R.string.direct_mode, R.string.direct_mode_summary, OverlayStore.isDirectMode(this@MainActivity)) {
+                OverlayStore.setDirectMode(this@MainActivity, it)
+                LockerService.instance?.applyMode()
             },
         )
         addView(divider())
@@ -299,14 +306,14 @@ class MainActivity : Activity() {
                 isChecked = checked
                 background = null
                 showText = false
-                switchMinWidth = dp(56)
+                switchMinWidth = dp(SWITCH_WIDTH)
                 thumbDrawable = switchState(
-                    on = InsetDrawable(oval(palette.background, dp(24)), dp(4)),
-                    off = InsetDrawable(oval(palette.onSurface, dp(16)), dp(8)),
+                    on = switchThumb(palette.background),
+                    off = switchThumb(palette.onSurface),
                 )
                 trackDrawable = switchState(
-                    on = rounded(palette.onSurface, dp(16)).apply { setSize(dp(56), dp(32)) },
-                    off = rounded(palette.background, dp(16), stroke = palette.onSurface).apply { setSize(dp(56), dp(32)) },
+                    on = switchTrack(palette.onSurface),
+                    off = switchTrack(palette.background),
                 )
                 setOnCheckedChangeListener { _, value -> onChange(value) }
             }
@@ -315,13 +322,27 @@ class MainActivity : Activity() {
             setOnClickListener { toggle.toggle() }
         }
 
-    private fun oval(fill: Int, size: Int) = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        setColor(fill)
-        setSize(size, size)
+    /**
+     * A thumb with a margin inside the track, the same size in both states. Not an InsetDrawable:
+     * Switch shrinks the track by the optical insets that one reports.
+     */
+    private fun switchThumb(fill: Int): Drawable {
+        val margin = dp(SWITCH_THUMB_MARGIN)
+        val size = dp(SWITCH_HEIGHT) - 2 * margin
+        val oval = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(fill)
+            setSize(size, size)
+        }
+        return LayerDrawable(arrayOf(oval)).apply { setLayerInset(0, margin, margin, margin, margin) }
     }
 
-    /** M3-style switch part: a large filled thumb when on, a small one when off. */
+    private fun switchTrack(fill: Int) =
+        rounded(fill, dp(SWITCH_HEIGHT) / 2, stroke = palette.onSurface).apply {
+            setSize(dp(SWITCH_WIDTH), dp(SWITCH_HEIGHT))
+        }
+
+    /** A switch part that only changes color between on and off. */
     private fun switchState(on: Drawable, off: Drawable) = StateListDrawable().apply {
         addState(intArrayOf(android.R.attr.state_checked), on)
         addState(intArrayOf(), off)
@@ -352,5 +373,8 @@ class MainActivity : Activity() {
     private companion object {
         const val REQUEST_PICK = 1
         const val REQUEST_FOLDER = 2
+        const val SWITCH_WIDTH = 60
+        const val SWITCH_HEIGHT = 32
+        const val SWITCH_THUMB_MARGIN = 5
     }
 }

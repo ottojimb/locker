@@ -8,6 +8,8 @@
     <string name="section_image">Изображение</string>
     <string name="enabled">Свой экран сна</string>
     <string name="enabled_summary">Показывать последнюю страницу с изображением, когда устройство засыпает</string>
+    <string name="direct_mode">Прямой режим (без снимков экрана)</string>
+    <string name="direct_mode_summary">Показывать изображение поверх самого экрана, а не поверх его снимка</string>
     <string name="invert_dark">Инвертировать в тёмном режиме</string>
     <string name="invert_dark_summary">Инвертирует цвета изображения при инверсии цветов (тёмный режим Bigme)</string>
     <string name="status_service_on">Служба работает</string>

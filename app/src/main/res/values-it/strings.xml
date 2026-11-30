@@ -8,6 +8,8 @@
     <string name="section_image">Immagine</string>
     <string name="enabled">Standby personalizzato</string>
     <string name="enabled_summary">Mostra l\'ultima pagina con la tua immagine quando il dispositivo va in standby</string>
+    <string name="direct_mode">Modalità diretta (senza screenshot)</string>
+    <string name="direct_mode_summary">Mostra l\'immagine sullo schermo reale invece che su uno screenshot</string>
     <string name="invert_dark">Inverti in modalità scura</string>
     <string name="invert_dark_summary">Inverte i colori dell\'immagine con l\'inversione dei colori (modalità scura di Bigme)</string>
     <string name="status_service_on">Servizio attivo</string>

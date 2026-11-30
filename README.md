@@ -8,9 +8,9 @@
 
 I wanted the sleep screen on my Bigme B7 to show what I was reading, with a little image of my choice on top, instead of the default calendar. The stock options are a clock, a calendar, a picture or "transparent", and none of them do that. So I built a small app that does.
 
-When you press the power button, Locker takes a screenshot of whatever is on screen, puts your PNG on top, and leaves that on the e-ink panel while the device sleeps. You can use a single image or a folder, and with a folder it picks a random image every time you lock.
+When you press the power button, Locker by default takes a screenshot of whatever is on screen, puts your PNG on top, and leaves that on the e-ink panel while the device sleeps. You can use a single image or a folder, and with a folder it picks a random image every time you lock.
 
-> Unofficial, hobby project. Not affiliated with Bigme. Tested on a Bigme B7 (Android 14, firmware `Bigme_V1.020260918`). It may work on other Bigme / Xrz devices that use the same sleep screen app (`com.xrz.standby`), but I have not tried them.
+> Unofficial, hobby project. Not affiliated with Bigme. Tested on a Bigme B7 (Android 14, firmware `Bigme_V1.020260918`). It may work on other Bigme / Xrz devices that use the same sleep screen app (`com.xrz.standby`), but I have not tried them. A user reports that a direct mode prototype works on the B6 ([#1](https://github.com/ottojimb/locker/issues/1)).
 
 ## Features
 
@@ -18,6 +18,7 @@ When you press the power button, Locker takes a screenshot of whatever is on scr
 - Puts your PNG on top. Transparent parts let the page show through
 - Folder mode: a random image each time you lock, never the same one twice in a row
 - Compensates color inversion (Bigme's dark mode) so your image keeps its real colors instead of looking negative or reddish (can be turned off in the app). With Android's regular dark theme, your image is left as is
+- Optional **direct mode**: draws your image straight over the live screen, with no screenshots at all. Off by default. Idea and prototype by [kwyta](https://github.com/kwyta)
 - Screenshots stay in memory only and are never saved to disk (debug builds save the last sleep screen to `Android/data/com.ottojimb.locker/files/last_sleep.png` for troubleshooting)
 - Available in English, Spanish, French, German, Italian, Portuguese, Russian, Simplified Chinese and Japanese (Android 13+ lets you pick the app language in system settings)
 - Tiny, with no dependencies, ads, tracking or internet permission
@@ -61,13 +62,14 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - The screen is **1264 × 1680 px** (portrait). Use that size. Other proportions are center-cropped to fill the screen, never stretched. When you lock in landscape, a portrait image is shown whole and centered.
 - Use a **PNG with transparency**. Transparent areas show your page, and opaque areas cover it.
 - Semi-transparent white boxes look great on e-ink for text like "Do not disturb, I'm reading".
-- Bigme's Transparent style draws a small sleeping-moon icon (and notification icons) on top. Locker can't remove those.
+- Bigme's Transparent style draws a black bar with a sleeping-moon icon (and notification icons) on top, in both modes. Locker can't remove those.
 
 ## Tips and known quirks
 
 - **Don't swipe Locker away in Bigme's recents.** Bigme force-stops the app, and Android then turns off the accessibility service, so you would have to enable it again. Lock the app in recents if your launcher allows it.
 - If you press power right after unlocking, folder mode may show the previous image again, because the next one is still loading.
-- While the screen is on, Locker refreshes its screenshot after changes and every few seconds. It refreshes it again when the B7 drops into its light standby after about 5 s without touching anything.
+- If **direct mode** shows something other than your page (for example, the lock screen), turn it off to go back to screenshots.
+- While the screen is on, and unless direct mode is on, Locker refreshes its screenshot after changes and every few seconds. It refreshes it again when the B7 drops into its light standby after about 5 s without touching anything.
 - There is also a **"Lock with image"** Quick Settings tile if you prefer not to use the power button.
 
 ## How it works
@@ -76,6 +78,7 @@ Bigme's sleep screen is a system dialog (`com.xrz.standby`) that the firmware sh
 
 1. An accessibility service keeps a recent screenshot (`takeScreenshot()`, which needs no root and no prompt on each lock).
 2. When Bigme's sleep dialog appears, Locker takes a fresh screenshot, composes it with your PNG, and shows the result in an accessibility overlay right under Bigme's transparent dialog.
+   In direct mode there is no screenshot: step 1 is skipped, and the overlay is a translucent window with only your PNG.
 3. The e-ink panel freezes with that frame. When the screen turns on again, the overlay is removed.
 
 Debug logs:

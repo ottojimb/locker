@@ -8,6 +8,8 @@
     <string name="section_image">画像</string>
     <string name="enabled">カスタムスリープ画面</string>
     <string name="enabled_summary">スリープ時に最後のページと画像を表示します</string>
+    <string name="direct_mode">ダイレクトモード（スクリーンショットなし）</string>
+    <string name="direct_mode_summary">スクリーンショットではなく実際の画面の上に画像を表示します</string>
     <string name="invert_dark">ダークモードで反転</string>
     <string name="invert_dark_summary">色反転(Bigme のダークモード)のときに画像の色を反転します</string>
     <string name="status_service_on">サービス実行中</string>

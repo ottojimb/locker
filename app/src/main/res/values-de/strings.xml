@@ -8,6 +8,8 @@
     <string name="section_image">Bild</string>
     <string name="enabled">Eigener Ruhebildschirm</string>
     <string name="enabled_summary">Zeigt die letzte Seite mit deinem Bild, wenn das Gerät schläft</string>
+    <string name="direct_mode">Direktmodus (ohne Screenshots)</string>
+    <string name="direct_mode_summary">Zeigt das Bild direkt über dem Bildschirminhalt statt über einem Screenshot</string>
     <string name="invert_dark">Im Dunkelmodus invertieren</string>
     <string name="invert_dark_summary">Kehrt die Bildfarben bei Farbumkehr um (Bigmes Dunkelmodus)</string>
     <string name="status_service_on">Dienst aktiv</string>

@@ -20,6 +20,7 @@ object OverlayStore {
     private const val KEY_ENABLED = "enabled"
     private const val KEY_INVERT_DARK = "invert_dark"
     private const val KEY_KEEP_COLORS = "keep_original_colors"
+    private const val KEY_DIRECT = "direct_mode"
     private const val KEY_FOLDER = "folder"
     private const val KEY_LAST = "last_document"
     private const val MAX_SIDE = 2400
@@ -117,6 +118,13 @@ object OverlayStore {
 
     fun setEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()
+    }
+
+    /** Whether the image is drawn over the live screen instead of over a screenshot. */
+    fun isDirectMode(context: Context): Boolean = prefs(context).getBoolean(KEY_DIRECT, false)
+
+    fun setDirectMode(context: Context, direct: Boolean) {
+        prefs(context).edit().putBoolean(KEY_DIRECT, direct).apply()
     }
 
     /** Whether the overlay colors are inverted while display color inversion is on. */

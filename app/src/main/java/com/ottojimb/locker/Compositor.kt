@@ -57,16 +57,19 @@ object Compositor {
 
     /** Draws the overlay over the screenshot (in place), optionally with inverted colors. */
     fun compose(shot: Bitmap, overlay: Bitmap?, invert: Invert = Invert.NONE): Bitmap {
-        if (overlay != null) {
-            val p = when (invert) {
-                Invert.NONE -> paint
-                Invert.NEGATE -> negatePaint
-                Invert.MATCH_SYSTEM -> matchSystemPaint
-            }
-            val (src, dst) = placement(shot, overlay)
-            Canvas(shot).drawBitmap(overlay, src, dst, p)
-        }
+        if (overlay != null) draw(Canvas(shot), shot.width, shot.height, overlay, invert)
         return shot
+    }
+
+    /** Draws the overlay on a [width] x [height] canvas, optionally with inverted colors. */
+    fun draw(canvas: Canvas, width: Int, height: Int, overlay: Bitmap, invert: Invert) {
+        val p = when (invert) {
+            Invert.NONE -> paint
+            Invert.NEGATE -> negatePaint
+            Invert.MATCH_SYSTEM -> matchSystemPaint
+        }
+        val (src, dst) = placement(width, height, overlay)
+        canvas.drawBitmap(overlay, src, dst, p)
     }
 
     /**
@@ -74,22 +77,22 @@ object Compositor {
      * Same orientation: center-crop to fill the screen. Different orientation (e.g. a portrait
      * image while locking in landscape): fit and center it, so the page shows on the sides.
      */
-    private fun placement(shot: Bitmap, overlay: Bitmap): Pair<Rect, Rect> {
-        val shotLandscape = shot.width > shot.height
+    private fun placement(width: Int, height: Int, overlay: Bitmap): Pair<Rect, Rect> {
+        val screenLandscape = width > height
         val overlayLandscape = overlay.width > overlay.height
-        if (shotLandscape == overlayLandscape) {
-            val scale = maxOf(shot.width.toFloat() / overlay.width, shot.height.toFloat() / overlay.height)
-            val w = minOf((shot.width / scale).toInt(), overlay.width)
-            val h = minOf((shot.height / scale).toInt(), overlay.height)
+        if (screenLandscape == overlayLandscape) {
+            val scale = maxOf(width.toFloat() / overlay.width, height.toFloat() / overlay.height)
+            val w = minOf((width / scale).toInt(), overlay.width)
+            val h = minOf((height / scale).toInt(), overlay.height)
             val left = (overlay.width - w) / 2
             val top = (overlay.height - h) / 2
-            return Rect(left, top, left + w, top + h) to Rect(0, 0, shot.width, shot.height)
+            return Rect(left, top, left + w, top + h) to Rect(0, 0, width, height)
         }
-        val scale = minOf(shot.width.toFloat() / overlay.width, shot.height.toFloat() / overlay.height)
+        val scale = minOf(width.toFloat() / overlay.width, height.toFloat() / overlay.height)
         val w = (overlay.width * scale).toInt()
         val h = (overlay.height * scale).toInt()
-        val left = (shot.width - w) / 2
-        val top = (shot.height - h) / 2
+        val left = (width - w) / 2
+        val top = (height - h) / 2
         return Rect(0, 0, overlay.width, overlay.height) to Rect(left, top, left + w, top + h)
     }
 }
